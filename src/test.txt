@@ -1,0 +1,24 @@
+#include <Arduino.h>
+
+HardwareSerial LoRaSerial(2);
+
+static const int LORA_RX = 16;
+static const int LORA_TX = 17;
+static const long LORA_BAUD = 9600;
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+
+  pinMode(LORA_RX, INPUT_PULLUP);
+  LoRaSerial.begin(LORA_BAUD, SERIAL_8N1, LORA_RX, LORA_TX);
+
+  Serial.println("Normal text receiver at 9600");
+}
+
+void loop() {
+  while (LoRaSerial.available()) {
+    char c = LoRaSerial.read();
+    Serial.write(c);
+  }
+}
